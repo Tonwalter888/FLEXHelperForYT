@@ -1,7 +1,7 @@
 Package: dev.water888.flexhelperforyt
 Name: FLEXHelperForYT
-Version: 1.1.1
-Architecture: iphoneos-arm64
+Version: 1.1.2
+Architecture: iphoneos-arm
 Description: A simple tweak to activate a FLEX explorer window in YouTube app.
 Maintainer: Tonwalter888
 Author: Tonwalter888
