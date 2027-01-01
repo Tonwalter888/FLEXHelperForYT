@@ -4,8 +4,6 @@
 #import "Header.h"
 
 #define LOC(x) [tweakBundle localizedStringForKey:x value:nil table:nil]
-#define STRINGIFY(x) #x
-#define TOSTRING(x) STRINGIFY(x)
 
 static const NSInteger TweakSection = 'fhyt';
 
@@ -30,9 +28,9 @@ static NSBundle *FLEXHelperForYTBundle() {
 
 %hook YTSettingsGroupData
 - (NSArray <NSNumber *> *)orderedCategories {
-    NSArray *temp = %orig;
-    if (self.type != 1 || class_getClassMethod(objc_getClass("YTSettingsGroupData"), @selector(tweaks))) return temp;
-    NSMutableArray *mutableCategories = temp.mutableCopy;
+    NSArray *cag = %orig;
+    if (self.type != 1 || class_getClassMethod(objc_getClass("YTSettingsGroupData"), @selector(tweaks))) return cag;
+    NSMutableArray *mutableCategories = cag.mutableCopy;
     [mutableCategories insertObject:@(TweakSection) atIndex:0];
     return mutableCategories.copy;
 }
