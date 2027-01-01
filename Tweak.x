@@ -8,6 +8,10 @@ extern BOOL Shake();
     if (EnablesTweak()) [[%c(FLEXManager) sharedManager] showExplorer];
     return %orig;
 }
+- (void)application:(UIApplication *)application didFinishLaunchingWithOptionsImplementation:(NSDictionary *)implementation {
+    %orig;
+    if (EnablesTweak()) [[%c(FLEXManager) sharedManager] showExplorer];
+}
 - (void)sceneDidBecomeActive:(UIScene *)scene {
     %orig;
     if (EnablesTweak()) [[%c(FLEXManager) sharedManager] showExplorer];
