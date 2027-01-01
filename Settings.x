@@ -27,8 +27,8 @@ static NSBundle *FLEXHelperForYTBundle() {
 }
 
 %hook YTSettingsGroupData
-- (NSArray <NSNumber *> *)orderedCategories {
-    NSArray *cag = %orig;
+- (NSArray<NSNumber *> *)orderedCategories {
+    NSArray<NSNumber *> *cag = %orig;
     if (self.type != 1 || class_getClassMethod(objc_getClass("YTSettingsGroupData"), @selector(tweaks))) return cag;
     NSMutableArray *mutableCategories = cag.mutableCopy;
     [mutableCategories insertObject:@(TweakSection) atIndex:0];
@@ -37,8 +37,8 @@ static NSBundle *FLEXHelperForYTBundle() {
 %end
 
 %hook YTAppSettingsPresentationData
-+ (NSArray <NSNumber *> *)settingsCategoryOrder {
-    NSArray <NSNumber *> *order = %orig;
++ (NSArray<NSNumber *> *)settingsCategoryOrder {
+    NSArray<NSNumber *> *order = %orig;
     NSUInteger insertIndex = [order indexOfObject:@(1)];
     if (insertIndex != NSNotFound) {
         NSMutableArray <NSNumber *> *mutableOrder = [order mutableCopy];
@@ -52,7 +52,7 @@ static NSBundle *FLEXHelperForYTBundle() {
 %hook YTSettingsSectionItemManager
 %new
 - (void)updateFLEXHelperForYTSectionWithEntry:(id)entry {
-    NSMutableArray <YTSettingsSectionItem *> *sectionItems = [NSMutableArray array];
+    NSMutableArray<YTSettingsSectionItem *> *sectionItems = [NSMutableArray array];
     NSBundle *tweakBundle = FLEXHelperForYTBundle();
     Class YTSettingsSectionItemClass = %c(YTSettingsSectionItem);
     YTSettingsViewController *settingsViewController = [self valueForKey:@"_settingsViewControllerDelegate"];
